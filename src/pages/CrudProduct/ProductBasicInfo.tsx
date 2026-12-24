@@ -61,49 +61,49 @@ export default function ProductBasicInfo({
     : flatSubcats;
 
   return (
-    <section className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <section className="overflow-hidden rounded-md border border-border bg-white">
       {/* Header */}
-      <div className="bg-linear-to-r from-blue-600 to-sky-500 text-white px-4 py-3 sm:px-6 sm:py-4">
-        <h3 className="text-base sm:text-lg font-semibold">
+      <div className="border-b border-border px-4 py-3 sm:px-5">
+        <h3 className="text-sm font-semibold text-foreground sm:text-base">
           Product Information
         </h3>
-        <p className="text-xs sm:text-[13px] text-blue-100 mt-0.5">
+        <p className="mt-0.5 text-xs text-muted-foreground sm:text-[13px]">
           Start with the basics. You can refine details later.
         </p>
       </div>
 
       {/* Content */}
-      <div className="px-4 py-5 sm:px-6 sm:py-6 space-y-5 mb-2">
+      <div className="space-y-4 px-4 py-4 sm:px-5 sm:py-5">
         {/* Name + Category */}
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
           {/* Product name */}
           <div>
-            <label className="block mb-1 text-sm font-semibold text-slate-800">
-              Product Name <span className="text-red-500">*</span>
+            <label className="mb-1.5 block text-xs font-medium text-foreground sm:text-sm">
+              Product Name <span className="text-red-600">*</span>
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="h-9 w-full rounded-md border border-input bg-white px-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand-sky focus:ring-2 focus:ring-brand-sky/15"
               placeholder="e.g. Wireless Bluetooth Headphones"
             />
           </div>
 
           {/* Category */}
           <div>
-            <label className="block mb-1 text-sm font-semibold text-slate-800">
-              Category <span className="text-red-500">*</span>
+            <label className="mb-1.5 block text-xs font-medium text-foreground sm:text-sm">
+              Category <span className="text-red-600">*</span>
             </label>
             <select
               value={category}
               onChange={(e) => {
                 setCategory(e.target.value);
-                setSubcategory(""); // reset subcategory when category changes
+                setSubcategory("");
               }}
               required
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="h-9 w-full rounded-md border border-input bg-white px-3 text-sm text-foreground outline-none transition-colors focus:border-brand-sky focus:ring-2 focus:ring-brand-sky/15"
             >
               <option value="">Choose Category</option>
               {(categories as CategoryWithMeta[])
@@ -117,16 +117,16 @@ export default function ProductBasicInfo({
           </div>
         </div>
 
-        {/* Subcategory dropdown */}
+        {/* Subcategory */}
         {selectedCategory && subcategoriesToShow.length > 0 && (
           <div>
-            <label className="block mb-1 text-sm font-semibold text-slate-800">
+            <label className="mb-1.5 block text-xs font-medium text-foreground sm:text-sm">
               Subcategory
             </label>
             <select
               value={subcategory}
               onChange={(e) => setSubcategory(e.target.value)}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="h-9 w-full rounded-md border border-input bg-white px-3 text-sm text-foreground outline-none transition-colors focus:border-brand-sky focus:ring-2 focus:ring-brand-sky/15"
             >
               <option value="">Choose Subcategory</option>
               {subcategoriesToShow.map((s) => (
@@ -140,14 +140,14 @@ export default function ProductBasicInfo({
 
         {/* Description */}
         <div>
-          <label className="block mb-1 text-sm font-semibold text-slate-800">
+          <label className="mb-1.5 block text-xs font-medium text-foreground sm:text-sm">
             Description
           </label>
           <textarea
             rows={4}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="w-full resize-none rounded-md border border-input bg-white px-3 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-brand-sky focus:ring-2 focus:ring-brand-sky/15"
             placeholder="Short description about the product, key features, material, use cases…"
           />
         </div>
