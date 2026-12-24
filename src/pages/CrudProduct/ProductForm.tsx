@@ -75,7 +75,7 @@ export default function ProductForm({
     // - existing images as real URLs (https://...)
     // - new uploaded images as base64 data URLs (data:image/...)
     const existingImageUrls = store.imagePreviews.filter((src) =>
-      /^https?:\/\//.test(src)
+      /^https?:\/\//.test(src),
     );
 
     // Tell backend which existing URLs to KEEP
@@ -92,7 +92,7 @@ export default function ProductForm({
     if (existingImageUrls.length === 0 && store.imageFiles.length === 0) {
       fd.append(
         "imageUrl",
-        "https://via.placeholder.com/600x600.png?text=No+Image"
+        "https://via.placeholder.com/600x600.png?text=No+Image",
       );
     }
 
@@ -113,28 +113,32 @@ export default function ProductForm({
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4">
+    <div className="mx-auto w-full max-w-5xl">
       <StepProgress currentStep={step} totalSteps={5} />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mt-8 bg-white/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-gray-100 overflow-hidden"
+        className="mt-5 overflow-hidden  bg-white"
       >
         <AnimatePresence mode="wait">
           {step === 0 && <StepBasicInfo onNext={() => setStep(1)} />}
+
           {step === 1 && (
             <StepPricing onNext={() => setStep(2)} onBack={() => setStep(0)} />
           )}
+
           {step === 2 && (
             <StepAdvancedFeatures
               onNext={() => setStep(3)}
               onBack={() => setStep(1)}
             />
           )}
+
           {step === 3 && (
             <StepImages onNext={() => setStep(4)} onBack={() => setStep(2)} />
           )}
+
           {step === 4 && (
             <StepFinish
               onSubmit={handleSubmit}
