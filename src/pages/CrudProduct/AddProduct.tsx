@@ -1,4 +1,3 @@
-// src/pages/AddProduct.tsx
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Package } from "lucide-react";
 import axios from "axios";
@@ -35,45 +34,39 @@ export default function AddProduct() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Sticky Top Bar – Zero wasted space */}
-      <header className="sticky top-0 z-10 bg-white/80 backdrop-blur-xl border-b border-gray-100">
-        <div className="px-1 py-1">
-          <div className="max-w-5xl mx-auto flex items-center justify-between">
-            {/* Premium Back Button */}
-            <button
-              onClick={() => navigate(-1)}
-              className="group flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-gray-100 transition-all duration-200"
-            >
-              <div className="p-2 bg-gray-100 rounded-xl group-hover:bg-sky-100 group-hover:text-sky-600 transition-all">
-                <ArrowLeft className="w-5 h-5" />
-              </div>
-              <span className="font-bold text-gray-700 ">Back</span>
-            </button>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-10 border-b">
+        <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3 sm:px-6">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label="Go back"
+            className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <ArrowLeft className="size-4" />
+          </button>
 
-            {/* Title + Icon */}
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-linear-to-br from-blue-600 to-sky-600 rounded-2xl shadow-lg">
-                <Package className="w-7 h-7 text-white" />
-              </div>
-              <div className="text-right">
-                <h1 className="text-2xl font-bold bg-linear-to-r from-blue-600 to-sky-600 bg-clip-text text-transparent">
-                  Add New Product
-                </h1>
-                <p className="text-sm text-gray-500">
-                  Fast • Smart • Profitable
-                </p>
-              </div>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-md  text-brand-sky">
+              <Package className="size-[18px]" />
+            </div>
+
+            <div className="min-w-0">
+              <h1 className="truncate text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                Add New Product
+              </h1>
+              <p className="text-xs text-muted-foreground sm:text-[13px]">
+                Create and manage your product
+              </p>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Content – Starts right away */}
-      <main className="px-6 py-8">
-        <div className="max-w-5xl mx-auto">
-          <ProductForm onSubmit={handleSubmit} loading={loading} />
-        </div>
+      {/* Main Content */}
+      <main className="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 sm:py-8">
+        <ProductForm onSubmit={handleSubmit} loading={loading} />
       </main>
     </div>
   );
