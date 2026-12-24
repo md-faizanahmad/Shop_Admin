@@ -1,7 +1,6 @@
 // src/components/products/StepPricing.tsx
 import { useProductFormStore } from "@/store/useProductFormStore";
 import ProductPricing from "./ProductPricing";
-import { DollarSign } from "lucide-react";
 import StepWrapper from "@/shared/StepWrapper";
 import BackButton from "@/shared/BackButton";
 import NextButton from "@/shared/NextButton";
@@ -23,10 +22,7 @@ export default function StepPricing({
   const isValid = priceNum > 0 && Number(stock) >= 0 && discountNum < priceNum;
 
   return (
-    <StepWrapper
-      title="Set your price & profit"
-      icon={<DollarSign className="w-8 h-8 text-green-500" />}
-    >
+    <StepWrapper title="Set your price & profit" icon={"₹"}>
       <ProductPricing
         price={price}
         setPrice={(v) => setField("price", v)}
