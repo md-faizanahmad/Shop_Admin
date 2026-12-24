@@ -18,16 +18,18 @@ export default function StepWrapper({
       initial={{ opacity: 0, x: 100 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -100 }}
-      className="px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10"
+      className="px-3 py-4 sm:px-5 sm:py-5 lg:px-6 lg:py-6"
     >
-      <div className="flex items-center gap-4 sm:gap-5 mb-6 sm:mb-8">
-        <div className="p-3 sm:p-4 bg-linear-to-br from-blue-500 to-sky-600 rounded-2xl shadow-xl text-white flex items-center justify-center">
+      <div className="mb-5 flex items-center gap-3 border-b border-border pb-4 sm:mb-6">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-sky-50 text-brand-sky">
           {icon}
         </div>
-        <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900">
+
+        <h2 className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
           {title}
         </h2>
       </div>
+
       {children}
     </motion.div>
   );
