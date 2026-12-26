@@ -226,7 +226,7 @@ export default function CategoryRow({
   const hasSubs = allSubs.length > 0;
 
   return (
-    <div className="border-b last:border-b-0 border-gray-100">
+    <div className="border-b last:border-b-0 border-gray-100 cursor-pointer">
       {/* Main row (accordion header) */}
       <div
         role="button"
