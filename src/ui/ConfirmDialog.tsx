@@ -44,38 +44,45 @@ export default function ConfirmDialog({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-        onClick={onCancel}
-      />
-      <div className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl animate-in fade-in zoom-in-95">
-        <div className="flex justify-between items-center p-6 border-b">
-          <h3 className="text-lg font-bold text-gray-900">{title}</h3>
+      <div className="absolute inset-0 bg-black/40" onClick={onCancel} />
+
+      <div className="animate-in fade-in zoom-in-95 relative w-full max-w-md border border-gray-200 bg-white shadow-xl">
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-gray-200 px-4 py-3.5">
+          <h3 className="text-base font-semibold text-gray-900">{title}</h3>
+
           <button
             onClick={onCancel}
-            className="p-2 hover:bg-gray-100 rounded-lg"
+            className="flex size-8 items-center justify-center text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+            aria-label="Close dialog"
           >
-            <X className="w-5 h-5" />
+            <X className="size-4" />
           </button>
         </div>
-        <div className="p-6">
-          <p className="text-gray-700 leading-relaxed">{description}</p>
+
+        {/* Content */}
+        <div className="px-4 py-5">
+          <p className="text-sm leading-6 text-gray-600">{description}</p>
+
           {autoCloseSeconds && seconds > 0 && (
-            <p className="mt-4 text-sm text-gray-500">
+            <p className="mt-3 text-xs text-gray-500">
               Auto-closing in {seconds}s...
             </p>
           )}
         </div>
-        <div className="flex justify-end gap-3 p-6 bg-gray-50">
+
+        {/* Actions */}
+        <div className="flex justify-end gap-2 border-t border-gray-200 bg-gray-50 px-4 py-3">
           <button
             onClick={onCancel}
-            className="px-6 py-2.5 rounded-xl font-medium bg-gray-100 hover:bg-gray-200 transition"
+            className="border border-gray-200 bg-white px-3.5 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100"
           >
             {cancelText}
           </button>
+
           <button
             onClick={onConfirm}
-            className={`px-6 py-2.5 rounded-xl font-medium text-white ${colors[variant]} transition hover:scale-105 active:scale-95`}
+            className={`px-3.5 py-2 text-sm font-medium text-white transition-colors ${colors[variant]}`}
           >
             {confirmText} {autoCloseSeconds && seconds > 0 && `(${seconds}s)`}
           </button>
