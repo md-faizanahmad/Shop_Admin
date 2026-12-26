@@ -1,4 +1,4 @@
-import { IndianRupee, TrendingUp, Package } from "lucide-react";
+import { IndianRupee, TrendingUp, Package, Wallet } from "lucide-react";
 import StatCard from "./StatCard";
 import { formatINR } from "@/helpers/format";
 
@@ -52,8 +52,8 @@ export default function AnalyticsStatsGrid({
         value={formatINR(totalInvestment)}
         previous={prevInvestment ? formatINR(prevInvestment) : undefined}
         trend={invTrend}
-        icon={<IndianRupee className="w-6 h-6" />}
-        iconBGolor="#1277ad"
+        icon={<Wallet className="w-6 h-6" />}
+        iconBGolor="#0a6698"
       />
 
       {/* Revenue */}
@@ -73,7 +73,7 @@ export default function AnalyticsStatsGrid({
         previous={prevProfit ? formatINR(prevProfit) : undefined}
         trend={profitTrend}
         icon={<TrendingUp className="w-6 h-6" />}
-        iconBGolor="#122ca3"
+        iconBGolor="#56a312"
       />
 
       {/* Units */}
