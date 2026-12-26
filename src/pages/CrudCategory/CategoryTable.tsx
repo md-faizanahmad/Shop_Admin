@@ -124,7 +124,7 @@ export default function CategoryTable({
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-200">
+    <div>
       <div className="px-4 sm:px-6 lg:px-8 py-4 sm:py-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <h2 className="text-lg sm:text-xl font-semibold text-gray-800">
           All Categories
