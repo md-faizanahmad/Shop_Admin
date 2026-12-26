@@ -192,8 +192,10 @@ export default function InventoryAnalyticsPro() {
   if (loading) return <LoadingScreen />;
 
   return (
-    <div className="min-h-screen bg-muted/30 px-3 py-4 sm:px-4 lg:px-5 lg:py-5">
+    <div className="min-h-screen px-3 py-4 sm:px-4 lg:px-2 lg:py-2">
       <div className="mx-auto w-full max-w-7xl space-y-5">
+        {/* Info Box / Accordion */}
+        <AnalyticsInfoBox />
         {/* Dashboard Stats */}
         <AnalyticsStatsGrid
           totalInvestment={totalInvestment}
@@ -202,9 +204,6 @@ export default function InventoryAnalyticsPro() {
           profitMargin={profitMargin}
           totalUnits={stats.totalStockUnits}
         />
-
-        {/* Info Box / Accordion */}
-        <AnalyticsInfoBox />
 
         {/* Movers Section */}
         <MoversSection
@@ -216,13 +215,13 @@ export default function InventoryAnalyticsPro() {
 
         {/* Charts */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <ProfitTrendChart data={monthly} />
           <CategoryProfitChart products={products} />
+          <ProfitTrendChart data={monthly} />
         </div>
 
         {/* Top Profitable Products */}
-        {topProducts.length > 0 && <TopProfitableList products={topProducts} />}
-
+        {/* {topProducts.length > 0 && <TopProfitableList products={topProducts} />} */}
+        <TopProfitableList products={topProducts} />
         {/* Stock Sections */}
         {deadStock.length > 0 && (
           <StockSection title="Dead Stock (Critical)" products={deadStock} />
