@@ -45,7 +45,7 @@ export default function AdminStatsCards() {
         value: stats?.todayOrders || 0,
         icon: ShoppingBag,
         bgColor: "bg-blue-100",
-        iconColor: "text-blue-600",
+        iconColor: "text-sky-600",
         link: "/dashboard/orders",
         showTodayDate: true,
         todayDate: today,
