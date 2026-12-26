@@ -14,35 +14,45 @@ interface Props {
 export default function ProductCard({ product, ...actions }: Props) {
   return (
     <div className="mt-2">
-      <div className="bg-white rounded-2xl shadow-xl border overflow-hidden">
-        <div className="p-5">
-          <div className="flex gap-4">
+      <div className="overflow-hidden border border-gray-200 bg-white">
+        <div className="p-3">
+          <div className="flex min-w-0 gap-3">
             <img
               src={product.imageUrl}
               alt=""
-              className="w-24 h-24 rounded-xl object-cover"
+              className="size-20 shrink-0 border border-gray-200 bg-gray-50 object-cover"
             />
-            <div className="flex-1">
-              <h3 className="font-bold text-xl">{product.name}</h3>
-              {/* <p className="text-sm text-gray-600">{product.category?.name}</p> */}
-              <div className="mt-1 flex flex-col gap-1">
-                <span className="text-sm font-medium text-gray-900">
+
+            <div className="min-w-0 flex-1">
+              <h3
+                className="max-w-full truncate text-sm font-semibold text-gray-900"
+                title={product.name}
+              >
+                {product.name}
+              </h3>
+
+              <div className="mt-1 flex min-w-0 flex-col items-start gap-1">
+                <span className="max-w-full truncate text-xs font-medium text-gray-700">
                   {product.category?.name}
                 </span>
 
-                <span className="inline-block max-w-max text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">
-                  {product.subcategory?.name}
-                </span>
+                {product.subcategory?.name && (
+                  <span className="max-w-full truncate border border-gray-200 bg-gray-50 px-2 py-0.5 text-[11px] text-gray-600">
+                    {product.subcategory.name}
+                  </span>
+                )}
               </div>
-              <div className="mt-3 flex justify-between items-end">
-                <span className="text-2xl font-bold text-blue-700">
+
+              <div className="mt-2">
+                <span className="text-lg font-semibold tabular-nums text-gray-900">
                   ₹{product.price.toLocaleString()}
                 </span>
               </div>
             </div>
           </div>
         </div>
-        <div className="bg-linear-to-r from-blue-50 to-sky-50 p-5 border-t">
+
+        <div className="border-t border-gray-200 bg-gray-50 p-3">
           <ActionButtons product={product} {...actions} />
         </div>
       </div>
