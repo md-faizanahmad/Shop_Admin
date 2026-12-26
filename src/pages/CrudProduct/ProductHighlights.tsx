@@ -54,7 +54,7 @@ export default function ProductHighlights({
   //   </section>
   // );
 
-  /// Update Design
+  /// Update Design 26-12-26
   return (
     <section className="overflow-hidden rounded-md border border-border bg-white">
       <div className="flex items-center justify-between border-b border-border px-4 py-3 sm:px-5">
