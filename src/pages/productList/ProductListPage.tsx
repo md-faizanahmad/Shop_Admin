@@ -36,7 +36,7 @@ export default function ProductListPage() {
 
       if (res.data.success) {
         setMainCategories(
-          res.data.categories.filter((c: MainCategory) => !c.isDeleted)
+          res.data.categories.filter((c: MainCategory) => !c.isDeleted),
         );
       }
     } catch (err) {
@@ -66,7 +66,7 @@ export default function ProductListPage() {
         sortBy,
         searchQuery,
         categoryFilter,
-        mainCategories
+        mainCategories,
       );
 
       // const res = await api.get("/v1/products", { params }); // old one which required admin query
@@ -111,7 +111,7 @@ export default function ProductListPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <ProductListToolbar
         totalProducts={products.length}
         searchQuery={searchQuery}
