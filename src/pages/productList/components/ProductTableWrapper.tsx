@@ -7,6 +7,7 @@ import TableSkeleton from "./TableSkeleton";
 import ProductTable from "./ProductTable";
 import Pagination from "@/ui/Pagination";
 import { useNavigate } from "react-router-dom";
+import { Package } from "lucide-react";
 
 interface Props {
   products: ProductBrief[];
@@ -36,13 +37,13 @@ Props) {
 
     // optimistic
     setProducts((prev) =>
-      prev.map((p) => (p._id === product._id ? { ...p, stock: nextStock } : p))
+      prev.map((p) => (p._id === product._id ? { ...p, stock: nextStock } : p)),
     );
 
     try {
       await api.put(`/v1/products/${product._id}`, { stock: nextStock });
       toast.success(
-        nextStock > 0 ? "Product back in stock" : "Product marked out of stock"
+        nextStock > 0 ? "Product back in stock" : "Product marked out of stock",
       );
     } catch (err) {
       console.error("Failed to update stock", err);
@@ -51,8 +52,8 @@ Props) {
       // rollback
       setProducts((prev) =>
         prev.map((p) =>
-          p._id === product._id ? { ...p, stock: product.stock } : p
-        )
+          p._id === product._id ? { ...p, stock: product.stock } : p,
+        ),
       );
     }
   };
@@ -61,7 +62,7 @@ Props) {
   const handleArchive = async (id: string) => {
     // optimistic
     setProducts((prev) =>
-      prev.map((p) => (p._id === id ? { ...p, isArchived: true } : p))
+      prev.map((p) => (p._id === id ? { ...p, isArchived: true } : p)),
     );
 
     try {
@@ -73,7 +74,7 @@ Props) {
 
       // rollback
       setProducts((prev) =>
-        prev.map((p) => (p._id === id ? { ...p, isArchived: false } : p))
+        prev.map((p) => (p._id === id ? { ...p, isArchived: false } : p)),
       );
     }
   };
@@ -82,7 +83,7 @@ Props) {
   const handleRestore = async (id: string) => {
     // optimistic
     setProducts((prev) =>
-      prev.map((p) => (p._id === id ? { ...p, isArchived: false } : p))
+      prev.map((p) => (p._id === id ? { ...p, isArchived: false } : p)),
     );
 
     try {
@@ -94,7 +95,7 @@ Props) {
 
       // rollback
       setProducts((prev) =>
-        prev.map((p) => (p._id === id ? { ...p, isArchived: true } : p))
+        prev.map((p) => (p._id === id ? { ...p, isArchived: true } : p)),
       );
     }
   };
@@ -120,23 +121,71 @@ Props) {
     }
   };
 
+  // return (
+  //   <div className="space-y-8">
+  //     {/* Main Table Card */}
+  //     <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+  //       {loading ? (
+  //         <div className="p-8">
+  //           <TableSkeleton />
+  //         </div>
+  //       ) : products.length === 0 ? (
+  //         <div className="p-20 text-center">
+  //           <div className="bg-gray-100 w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-6">
+  //             <span className="text-4xl text-gray-400">📦</span>
+  //           </div>
+  //           <h3 className="text-xl font-semibold text-gray-700">
+  //             No products found
+  //           </h3>
+  //           <p className="text-gray-500 mt-2">Try adjusting your filters</p>
+  //         </div>
+  //       ) : (
+  //         <div className="overflow-x-auto">
+  //           <ProductTable
+  //             products={products}
+  //             onEdit={handleEdit}
+  //             onToggleStock={handleToggleStock}
+  //             onArchive={handleArchive}
+  //             onRestore={handleRestore}
+  //             onPermanentDelete={handlePermanentDelete}
+  //           />
+  //         </div>
+  //       )}
+  //     </div>
+
+  //     {/* Pagination */}
+  //     <Pagination
+  //       page={page}
+  //       totalPages={totalPages}
+  //       onPageChange={setPage}
+  //       loading={loading}
+  //     />
+  //   </div>
+  // );
+
+  // Update UI 26-12-26
+
   return (
-    <div className="space-y-8">
-      {/* Main Table Card */}
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="space-y-4">
+      {/* Main Table */}
+      <div className="overflow-hidden border border-gray-200 bg-white">
         {loading ? (
-          <div className="p-8">
+          <div className="p-4">
             <TableSkeleton />
           </div>
         ) : products.length === 0 ? (
-          <div className="p-20 text-center">
-            <div className="bg-gray-100 w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-6">
-              <span className="text-4xl text-gray-400">📦</span>
+          <div className="flex min-h-[260px] flex-col items-center justify-center px-4 py-10 text-center">
+            <div className="mb-3 flex size-10 items-center justify-center bg-gray-50 text-gray-400">
+              <Package className="size-5" />
             </div>
-            <h3 className="text-xl font-semibold text-gray-700">
+
+            <h3 className="text-sm font-semibold text-gray-800">
               No products found
             </h3>
-            <p className="text-gray-500 mt-2">Try adjusting your filters</p>
+
+            <p className="mt-1 text-xs text-gray-500">
+              Try adjusting your search or filters.
+            </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
