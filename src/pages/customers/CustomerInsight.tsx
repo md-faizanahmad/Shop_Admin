@@ -91,11 +91,17 @@ export default function CustomersPage() {
   }
 
   return (
-    <div className="p-6 space-y-8">
-      {/* ================= KPI ================= */}
+    <div className="space-y-5 p-4 sm:p-5">
+      {/* KPI */}
       <CustomerStatsNo customers={customers} />
-
-      {/* ================= Filters ================= */}
+      {/* Analytics */}
+      {stats && (
+        <div className="grid gap-5 lg:grid-cols-2">
+          <TopCustomers customers={stats.topCustomers} />
+          <CityDistribution data={stats.cityData} />
+        </div>
+      )}
+      {/* Filters */}
       <CustomerFilters
         search={searchInput}
         onSearchChange={setSearchInput}
@@ -120,7 +126,7 @@ export default function CustomersPage() {
         count={pagination?.total ?? 0}
       />
 
-      {/* ================= Table ================= */}
+      {/* Table */}
       <CustomerTable
         data={customers}
         page={page}
@@ -133,14 +139,6 @@ export default function CustomersPage() {
 
       {tableLoading && (
         <div className="text-sm text-gray-500">Loading customers…</div>
-      )}
-
-      {/* ================= Analytics ================= */}
-      {stats && (
-        <div className="grid lg:grid-cols-2 gap-8">
-          <TopCustomers customers={stats.topCustomers} />
-          <CityDistribution data={stats.cityData} />
-        </div>
       )}
     </div>
   );
