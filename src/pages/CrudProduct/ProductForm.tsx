@@ -113,7 +113,7 @@ export default function ProductForm({
   };
 
   return (
-    <div className="mx-auto w-full max-w-5xl">
+    <div className="mx-auto w-full max-w-6xl">
       <StepProgress currentStep={step} totalSteps={5} />
 
       <motion.div

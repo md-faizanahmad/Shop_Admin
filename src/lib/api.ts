@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_API_URL ?? "https://api.myazstore.shop";
+const baseURL =
+  import.meta.env.VITE_API_URL ?? "https://api.azstore.mdfaizanahmad.in";
 
 export const api = axios.create({
   baseURL,
@@ -49,7 +50,7 @@ export async function getProfitSummary() {
 export async function getMonthlyProfit(months = 12) {
   const res = await axios.get(
     `${baseURL}/v1/admin/profit/monthly?months=${months}`,
-    { withCredentials: true }
+    { withCredentials: true },
   );
   return res.data;
 }
@@ -108,7 +109,7 @@ export async function listNotifications({
 
   const res = await axios.get(
     `${baseURL}/v1/admin/notifications?${params.toString()}`,
-    { withCredentials: true }
+    { withCredentials: true },
   );
 
   return res.data;
@@ -129,7 +130,7 @@ export async function markNotificationsRead(ids: string[]) {
   const res = await axios.post(
     `${baseURL}/v1/admin/notifications/mark-read`,
     { ids },
-    { withCredentials: true }
+    { withCredentials: true },
   );
   return res.data;
 }
