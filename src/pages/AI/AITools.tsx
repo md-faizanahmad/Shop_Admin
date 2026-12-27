@@ -1,100 +1,159 @@
 // src/pages/AITools/AITools.tsx
+
 import { Link } from "react-router-dom";
-import { Wand2, Scissors } from "lucide-react";
+import {
+  Wand2,
+  Scissors,
+  ShieldCheck,
+  Sparkles,
+  ArrowRight,
+} from "lucide-react";
 
 export default function AITools() {
   return (
-    <div className="p-6 space-y-8 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6 bg-gray-50 p-4 sm:p-6">
       {/* Header */}
-      <header className="space-y-1">
-        <h1 className="text-3xl font-bold text-gray-800">AI Tools</h1>
-        <p className="text-gray-600 text-sm">
-          Enhance productivity with fast, free client-side generators &
-          utilities.
+      <header>
+        <div className="flex items-center gap-2">
+          <Sparkles className="h-5 w-5 text-emerald-600" />
+          <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            Productivity
+          </span>
+        </div>
+
+        <h1 className="mt-2 text-xl font-semibold text-gray-900 sm:text-2xl">
+          AI Tools
+        </h1>
+
+        <p className="mt-1 text-sm text-gray-500">
+          Enhance your workflow with smart product and image utilities.
         </p>
       </header>
 
-      {/* Info Section */}
-      <section className="bg-white p-5 rounded-xl shadow-md border">
-        <h2 className="text-lg font-semibold mb-2">How These AI Tools Work?</h2>
+      {/* Information */}
+      <section className="border border-gray-200 bg-white p-4 sm:p-5">
+        <div className="flex items-start gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-emerald-50 text-emerald-600">
+            <ShieldCheck className="h-5 w-5" />
+          </div>
 
-        <ul className="text-gray-700 text-sm space-y-2 list-disc pl-5">
-          <li>
-            These tools run **fully client-side** or via **secure server
-            proxy**.
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold text-gray-900">
+              How These AI Tools Work
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-gray-500">
+              Tools use browser-side processing or secure backend services,
+              depending on the functionality.
+            </p>
+          </div>
+        </div>
+
+        <ul className="mt-4 grid gap-2 border-t border-gray-100 pt-4 text-sm text-gray-600 sm:grid-cols-2">
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+            Client-side processing or secure server proxy.
           </li>
-          <li>No external API keys are needed for description generation.</li>
-          <li>
-            Background remover uses your backend → remove.bg → returns safe
-            output.
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+            No external API keys required for description generation.
           </li>
-          <li>
-            All tools are optimized for free plans (Vercel, Cloudinary,
-            remove.bg).
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+            Background removal through your backend and remove.bg.
           </li>
-          <li>Works smoothly on mobile & desktop.</li>
+          <li className="flex items-start gap-2">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+            Designed for desktop and mobile usage.
+          </li>
         </ul>
 
-        <div className="mt-4 text-xs text-gray-500">
-          Note: No personal data is stored. Everything stays inside your
-          browser.
-        </div>
+        <p className="mt-4 border-t border-gray-100 pt-3 text-xs text-gray-400">
+          Note: Data handling depends on the tool. Background removal sends
+          images through your backend service.
+        </p>
       </section>
 
-      {/* Tool Cards */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Product Description AI */}
-        <div className="bg-white p-6 rounded-xl shadow-md border hover:shadow-lg transition">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="p-3 rounded-full bg-blue-100">
-              <Wand2 className="w-6 h-6 text-blue-600" />
-            </div>
-            <h3 className="text-lg font-semibold text-gray-800">
-              Product Description Generator
-            </h3>
-          </div>
-
-          <p className="text-gray-600 text-sm mb-4">
-            Generate SEO-friendly descriptions, bullet points and keyword sets
-            instantly. 100% free & local.
-          </p>
-
-          <Link
-            to="/dashboard/ai-tools/description"
-            className="inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-          >
-            Open Tool
-          </Link>
+      {/* Tools */}
+      <section>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold text-gray-900">
+            Available Tools
+          </h2>
+          <span className="text-xs text-gray-500">2 tools</span>
         </div>
 
-        {/* Remove Background AI */}
-        <div className="bg-white p-6 rounded-xl shadow-md border hover:shadow-lg transition">
-          <div className="flex items-center gap-3 mb-3">
-            <div className="p-3 rounded-full bg-green-100">
-              <Scissors className="w-6 h-6 text-green-600" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* Product Description */}
+          <article className="flex flex-col border border-gray-200 bg-white p-5 transition-colors hover:border-emerald-200">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-emerald-50 text-emerald-600">
+                <Wand2 className="h-5 w-5" />
+              </div>
+
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900">
+                  Product Description Generator
+                </h3>
+                <p className="mt-0.5 text-xs text-emerald-700">
+                  Content generation
+                </p>
+              </div>
             </div>
-            <h3 className="text-lg font-semibold text-gray-800">
-              Background Remover (AI)
-            </h3>
-          </div>
 
-          <p className="text-gray-600 text-sm mb-4">
-            Remove image backgrounds with AI using remove.bg technology via
-            backend proxy.
-          </p>
+            <p className="mt-4 flex-1 text-sm leading-relaxed text-gray-500">
+              Generate SEO-friendly product descriptions, bullet points, and
+              keyword sets to improve your product listings.
+            </p>
 
-          <Link
-            to="/dashboard/ai-tools/remove-bg"
-            className="inline-block px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
-          >
-            Open Tool
-          </Link>
+            <div className="mt-5 border-t border-gray-100 pt-4">
+              <Link
+                to="/dashboard/ai-tools/description"
+                className="inline-flex w-full items-center justify-center gap-2 bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-gray-800"
+              >
+                Open Tool
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </article>
+
+          {/* Background Remover */}
+          <article className="flex flex-col border border-gray-200 bg-white p-5 transition-colors hover:border-emerald-200">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center bg-violet-50 text-violet-600">
+                <Scissors className="h-5 w-5" />
+              </div>
+
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-gray-900">
+                  Background Remover
+                </h3>
+                <p className="mt-0.5 text-xs text-violet-700">
+                  Image processing
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-4 flex-1 text-sm leading-relaxed text-gray-500">
+              Remove image backgrounds using AI-powered remove.bg processing
+              through your backend proxy.
+            </p>
+
+            <div className="mt-5 border-t border-gray-100 pt-4">
+              <Link
+                to="/dashboard/ai-tools/remove-bg"
+                className="inline-flex w-full items-center justify-center gap-2 bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-gray-800"
+              >
+                Open Tool
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </article>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="pt-4 text-center text-xs text-gray-500">
-        Designed for productivity • Runs on Browser & Vercel Serverless
+      <footer className="border-t border-gray-200 pt-4 text-center text-xs text-gray-400">
+        AZ Shop Admin · Productivity Tools
       </footer>
     </div>
   );
