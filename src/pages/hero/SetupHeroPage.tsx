@@ -299,18 +299,6 @@ export default function SetupHeroPage() {
     );
   }
 
-  // const previewProps = {
-  //   headline: hero?.headline || "Your Amazing Headline",
-  //   gradientHeadline: hero?.gradientHeadline || "Goes Here",
-  //   subheadline: hero?.subheadline || "Add a compelling subheadline",
-  //   liveBadge: hero?.liveBadge || { enabled: true, text: "LIVE SALE" },
-  //   saleBadge: hero?.saleBadge || { enabled: false, text: "" },
-  //   primaryCTA: hero?.primaryCTA || { text: "Shop Now", link: "/" },
-  //   secondaryCTA: hero?.secondaryCTA || { text: "Learn More", link: "/" },
-  //   backgroundImage: hero?.backgroundImage || "",
-  //   mobileBackgroundImage: hero?.mobileBackgroundImage || "",
-  // };
-
   return (
     <div className="min-h-screen ">
       {/* Header */}
